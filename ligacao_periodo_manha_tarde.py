@@ -220,7 +220,7 @@ def normalizar_tecnico_ranking(fila_raw):
     eh_gabriel = (
         ("gabriel" in texto_lower or "tomaz" in texto_lower or "thomaz" in texto_lower)
         and ("108" in texto_lower or "107" in texto_lower)
-    )
+    ) or texto == "2812"
 
     if eh_gabriel:
         return "Gabriel Tomaz <107>"
