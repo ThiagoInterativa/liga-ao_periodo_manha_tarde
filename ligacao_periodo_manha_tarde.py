@@ -211,6 +211,23 @@ def calcular_kpi(dados):
 # =========================================================
 # RANKING POR FILA / TÉCNICO
 # =========================================================
+def normalizar_tecnico_ranking(fila_raw):
+    texto = " ".join(fila_raw.split()) if fila_raw else ""
+    if not texto:
+        return "Não Identificado"
+
+    texto_lower = texto.lower()
+    eh_gabriel = (
+        ("gabriel" in texto_lower or "tomaz" in texto_lower or "thomaz" in texto_lower)
+        and ("108" in texto_lower or "107" in texto_lower)
+    )
+
+    if eh_gabriel:
+        return "Gabriel Tomaz <107>"
+
+    return texto
+
+
 def gerar_ranking(dados):
     tecnicos_dados = {}
 
@@ -218,7 +235,7 @@ def gerar_ranking(dados):
         if d["status"].lower() != "atendida" or d["tipo"].lower() != "entrada":
             continue
 
-        tecnico = d["fila"] if d["fila"] else "Não Identificado"
+        tecnico = normalizar_tecnico_ranking(d["fila"])
 
         if tecnico not in tecnicos_dados:
             tecnicos_dados[tecnico] = {"chamadas": 0, "segundos": 0}
@@ -255,8 +272,8 @@ st.markdown(
     <h1 style='text-align: center; font-size: 35px; white-space: nowrap; margin-bottom: 20px;'>
         ☎️ Dashboard de ligações - Por periodo
     </h1>
-    """, 
-    unsafe_allow_html=True
+    """,
+    unsafe_allow_html=True,
 )
 
 with st.form("form"):
